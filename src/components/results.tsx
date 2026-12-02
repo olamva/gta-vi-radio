@@ -29,6 +29,8 @@ interface RowProps {
   ranking: Ranking;
   rank: number;
   profiles: Profiles;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
 }
 
 interface HitListProps {
@@ -107,14 +109,13 @@ const HitList = ({ title, hits, score, profiles }: HitListProps) => {
   );
 };
 
-const Row = ({ ranking, rank, profiles }: RowProps) => {
+const Row = ({ ranking, rank, profiles, open, onOpenChange }: RowProps) => {
   const { station, hits, score } = ranking;
-  const [open, setOpen] = useState(rank === 1 && hits.length > 0);
   const morph = (part: string) => ({ viewTransitionName: `${part}-${rank}` });
   const toggle = (next: boolean) =>
     document.startViewTransition
-      ? document.startViewTransition(() => flushSync(() => setOpen(next)))
-      : setOpen(next);
+      ? document.startViewTransition(() => flushSync(() => onOpenChange(next)))
+      : onOpenChange(next);
   return (
     <li
       style={{ ...stationStyle(station.color), ...morph("row") }}
@@ -253,6 +254,9 @@ const Row = ({ ranking, rank, profiles }: RowProps) => {
 
 export const Results = ({ rankings, profiles }: ResultsProps) => {
   const [expanded, setExpanded] = useState(false);
+  const [open, setOpen] = useState(
+    rankings[0]?.hits.length ? rankings[0].station.name : undefined,
+  );
   const matched = rankings.filter(({ hits }) => hits.length);
   const top = matched.slice(0, 5);
   const visible = expanded ? rankings : top;
@@ -275,6 +279,10 @@ export const Results = ({ rankings, profiles }: ResultsProps) => {
             ranking={ranking}
             rank={index + 1}
             profiles={profiles}
+            open={open === ranking.station.name}
+            onOpenChange={(next) =>
+              setOpen(next ? ranking.station.name : undefined)
+            }
           />
         ))}
       </ol>
