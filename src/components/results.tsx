@@ -254,7 +254,8 @@ const Row = ({ ranking, rank, profiles }: RowProps) => {
 export const Results = ({ rankings, profiles }: ResultsProps) => {
   const [expanded, setExpanded] = useState(false);
   const matched = rankings.filter(({ hits }) => hits.length);
-  const visible = expanded ? rankings : matched;
+  const top = matched.slice(0, 5);
+  const visible = expanded ? rankings : top;
   return (
     <div className="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
       {matched.length > 0 && (
@@ -277,10 +278,10 @@ export const Results = ({ rankings, profiles }: ResultsProps) => {
           />
         ))}
       </ol>
-      {matched.length < rankings.length && (
+      {top.length < rankings.length && (
         <div style={{ viewTransitionName: "more-stations" }}>
           <ShowMore expanded={expanded} onClick={() => setExpanded(!expanded)}>
-            {rankings.length - matched.length} more stations
+            {rankings.length - top.length} more stations
           </ShowMore>
         </div>
       )}
