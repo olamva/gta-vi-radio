@@ -54,7 +54,7 @@ export const ShareButton = ({ rankings, profiles }: ShareButtonProps) => {
     ).then(setCard);
   }, [rankings, profiles]);
 
-  const data = card && shareData(card, rankings[0].station.name);
+  const data = card && shareData(card);
   const share = () =>
     data &&
     (isTouch() && canShare(data)

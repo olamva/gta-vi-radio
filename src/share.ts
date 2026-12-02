@@ -212,11 +212,7 @@ export const renderCard = async (rankings: Ranking[], profiles: Profiles) => {
   return new File([blob!], "gta-vi-radio-match.png", { type: "image/png" });
 };
 
-export const shareData = (file: File, station: string) => ({
-  files: [file],
-  title: "GTA VI Radio Match",
-  text: `My GTA VI radio station is ${station}. Find yours at ${location.origin}`,
-});
+export const shareData = (file: File) => ({ files: [file] });
 
 export const canShare = (data: ShareData) => !!navigator.canShare?.(data);
 
