@@ -215,8 +215,7 @@ export const renderCard = async (rankings: Ranking[], profiles: Profiles) => {
 export const shareData = (file: File, station: string) => ({
   files: [file],
   title: "GTA VI Radio Match",
-  text: `My GTA VI radio station is ${station}. Find yours.`,
-  url: location.origin,
+  text: `My GTA VI radio station is ${station}. Find yours at ${location.origin}`,
 });
 
 export const canShare = (data: ShareData) => !!navigator.canShare?.(data);
