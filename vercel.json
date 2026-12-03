@@ -1,1 +1,4 @@
-{ "framework": "vite" }
+{
+  "framework": "vite",
+  "rewrites": [{ "source": "/results", "destination": "/index.html" }]
+}

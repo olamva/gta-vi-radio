@@ -1,4 +1,4 @@
-import { AlertCircle } from "lucide-react";
+import { AlertCircle, ArrowRight } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { SpotifyIcon } from "@/components/spotify-icon";
@@ -7,10 +7,11 @@ import { STATIONS } from "@/stations.ts";
 
 interface LoginProps {
   error?: string;
+  loggedIn: boolean;
   onLogin: () => void;
 }
 
-export const Login = ({ error, onLogin }: LoginProps) => (
+export const Login = ({ error, loggedIn, onLogin }: LoginProps) => (
   <>
     <section className="relative isolate flex min-h-[86svh] flex-col overflow-hidden">
       <picture className="absolute inset-0 -z-10">
@@ -38,13 +39,18 @@ export const Login = ({ error, onLogin }: LoginProps) => (
             <AlertDescription>{error}</AlertDescription>
           </Alert>
         )}
-        <Button
-          size="lg"
-          onClick={onLogin}
-          className="mt-8 h-12 self-start rounded-full bg-spotify px-7 text-base font-semibold text-black hover:bg-spotify/90"
-        >
-          <SpotifyIcon className="size-5" />
-          Log in with Spotify
+        <Button size="lg" onClick={onLogin} className="mt-8 self-start">
+          {loggedIn ? (
+            <>
+              See my results
+              <ArrowRight />
+            </>
+          ) : (
+            <>
+              <SpotifyIcon />
+              Log in with Spotify
+            </>
+          )}
         </Button>
       </div>
     </section>

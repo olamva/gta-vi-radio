@@ -52,6 +52,7 @@ const loadRankings = async (): Promise<State> => {
   }
 };
 
+const pending = isLoggedIn() || location.search !== "";
 const initialLoad = loadRankings();
 
 const Loading = () => (
@@ -65,26 +66,44 @@ const Loading = () => (
 
 export const App = () => {
   const [state, setState] = useState<State>(
-    isLoggedIn() || location.search
-      ? { status: "loading" }
-      : { status: "login" },
+    pending ? { status: "loading" } : { status: "login" },
   );
+  const [path, setPath] = useState(location.pathname);
 
   useEffect(() => {
     initialLoad.then(setState);
+    const sync = () => setPath(location.pathname);
+    addEventListener("popstate", sync);
+    return () => removeEventListener("popstate", sync);
   }, []);
+
+  const navigate = (to: string) => {
+    history.pushState(null, "", to);
+    setPath(to);
+    scrollTo(0, 0);
+  };
 
   const signOut = () => {
     logout();
     setState({ status: "login" });
+    navigate("/");
   };
+
+  const results = state.status !== "login" && path === "/results";
 
   return (
     <>
-      {state.status !== "login" && (
+      {results && (
         <header className="absolute inset-x-0 top-0 z-10">
           <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-5 sm:px-6">
-            <a href="/" className="flex items-center gap-3">
+            <a
+              href="/"
+              onClick={(event) => {
+                event.preventDefault();
+                navigate("/");
+              }}
+              className="flex items-center gap-3"
+            >
               <img
                 src="/favicon.svg"
                 alt="Grand Theft Auto VI"
@@ -96,22 +115,24 @@ export const App = () => {
             </a>
             {state.status === "done" && (
               <div className="flex items-center gap-2">
-                <a
-                  href={state.account.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  title="Open your Spotify profile"
-                  className="flex items-center gap-2.5 text-sm font-medium transition hover:opacity-75"
-                >
-                  <ProfileAvatar
-                    name={state.account.name}
-                    image={state.account.image}
-                  />
-                  <span className="hidden max-w-40 truncate sm:block">
-                    {state.account.name}
-                  </span>
-                </a>
-                <Button variant="ghost" size="sm" onClick={signOut}>
+                <Button asChild variant="ghost" className="px-1 sm:pr-3">
+                  <a
+                    href={state.account.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    title="Open your Spotify profile"
+                  >
+                    <ProfileAvatar
+                      name={state.account.name}
+                      image={state.account.image}
+                      className="size-7"
+                    />
+                    <span className="hidden max-w-40 truncate sm:block">
+                      {state.account.name}
+                    </span>
+                  </a>
+                </Button>
+                <Button variant="ghost" onClick={signOut}>
                   Log out
                 </Button>
               </div>
@@ -119,12 +140,18 @@ export const App = () => {
           </div>
         </header>
       )}
-      <main className={state.status === "login" ? "" : "pt-20"}>
-        {state.status === "login" && (
-          <Login error={state.error} onLogin={login} />
+      <main className={results ? "pt-20" : ""}>
+        {!results && (
+          <Login
+            error={state.status === "login" ? state.error : undefined}
+            loggedIn={state.status !== "login"}
+            onLogin={
+              state.status === "login" ? login : () => navigate("/results")
+            }
+          />
         )}
-        {state.status === "loading" && <Loading />}
-        {state.status === "done" && (
+        {results && state.status === "loading" && <Loading />}
+        {results && state.status === "done" && (
           <Results rankings={state.rankings} profiles={state.profiles} />
         )}
       </main>
