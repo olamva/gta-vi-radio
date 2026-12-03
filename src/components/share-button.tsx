@@ -21,7 +21,7 @@ interface ActionProps {
 
 const Action = ({ icon, children, href, download, onClick }: ActionProps) => {
   const className =
-    "h-auto flex-col gap-1.5 rounded-sm px-2 py-3 text-xs [&_svg:not([class*='size-'])]:size-5";
+    "h-auto flex-col gap-1.5 px-2 py-3 text-xs [&_svg:not([class*='size-'])]:size-5";
   return href ? (
     <Button asChild variant="secondary" className={className}>
       <a
@@ -70,7 +70,7 @@ export const ShareButton = ({ rankings, profiles }: ShareButtonProps) => {
 
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
-      <Button variant="outline" disabled={!card} onClick={share}>
+      <Button variant="secondary" disabled={!card} onClick={share}>
         <Share2 />
         Share my results
       </Button>

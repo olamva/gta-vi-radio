@@ -1,4 +1,10 @@
-import { useState, type CSSProperties, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
 import { flushSync } from "react-dom";
 import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -53,14 +59,14 @@ const stationStyle = (color: string) =>
   ({ "--station": color }) as CSSProperties;
 
 const ShowMore = ({ children, expanded, onClick }: ShowMoreProps) => (
-  <button
-    type="button"
+  <Button
+    variant="ghost"
     onClick={onClick}
     aria-expanded={expanded}
-    className="cursor-pointer font-display text-lg font-bold text-muted-foreground uppercase transition-colors hover:text-foreground"
+    className="text-muted-foreground"
   >
     {expanded ? "− Show less" : <>+ {children}</>}
-  </button>
+  </Button>
 );
 
 const HitList = ({ title, hits, score, profiles }: HitListProps) => {
@@ -94,7 +100,7 @@ const HitList = ({ title, hits, score, profiles }: HitListProps) => {
             </li>
           ))}
           {collapsible && (
-            <li className="flex items-center px-1">
+            <li>
               <ShowMore
                 expanded={expanded}
                 onClick={() => setExpanded(!expanded)}
@@ -159,7 +165,7 @@ const Row = ({ ranking, rank, profiles, open, onOpenChange }: RowProps) => {
                 asChild
                 variant="ghost"
                 size="icon"
-                className="relative z-10 text-muted-foreground hover:text-spotify"
+                className="relative z-10 text-muted-foreground"
               >
                 <a
                   href={playlistUrl(station)}
@@ -174,7 +180,7 @@ const Row = ({ ranking, rank, profiles, open, onOpenChange }: RowProps) => {
               <ChevronDown
                 aria-hidden
                 style={morph("chevron")}
-                className={`size-5 text-muted-foreground ${hits.length ? "" : "invisible"}`}
+                className={`pointer-events-none size-5 text-muted-foreground ${hits.length ? "" : "invisible"}`}
               />
             </div>
           </div>
@@ -208,11 +214,7 @@ const Row = ({ ranking, rank, profiles, open, onOpenChange }: RowProps) => {
                 className="pointer-events-none [view-transition-class:clip] [&>*:not(p)]:pointer-events-auto"
               >
                 <p className="mt-3 text-muted-foreground">{matchLabel(hits)}</p>
-                <Button
-                  asChild
-                  size="lg"
-                  className="relative z-10 mt-6 h-12 rounded-sm bg-spotify px-6 font-display text-xl font-black text-black uppercase hover:bg-spotify/90"
-                >
+                <Button asChild size="lg" className="relative z-10 mt-6">
                   <a
                     href={playlistUrl(station)}
                     target="_blank"
@@ -260,6 +262,31 @@ export const Results = ({ rankings, profiles }: ResultsProps) => {
   const matched = rankings.filter(({ hits }) => hits.length);
   const top = matched.slice(0, 5);
   const visible = expanded ? rankings : top;
+  const list = useRef<HTMLOListElement>(null);
+
+  useEffect(() => {
+    const retarget = ({ target, clientX, clientY }: MouseEvent) => {
+      if (target !== document.documentElement) return;
+      [...(list.current?.children ?? [])]
+        .find((row) => {
+          const { transform, width, height } = getComputedStyle(
+            document.documentElement,
+            `::view-transition-group(${(row as HTMLElement).style.viewTransitionName})`,
+          );
+          const { e, f } = new DOMMatrix(transform);
+          return (
+            clientX >= e &&
+            clientX <= e + parseFloat(width) &&
+            clientY >= f &&
+            clientY <= f + parseFloat(height)
+          );
+        })
+        ?.querySelector<HTMLElement>("[data-slot=collapsible-trigger]")
+        ?.click();
+    };
+    addEventListener("click", retarget);
+    return () => removeEventListener("click", retarget);
+  }, []);
   return (
     <div className="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
       {matched.length > 0 && (
@@ -272,7 +299,7 @@ export const Results = ({ rankings, profiles }: ResultsProps) => {
           None of your top artists play on a GTA VI station yet.
         </p>
       )}
-      <ol className="mb-3">
+      <ol ref={list} className="mb-3">
         {visible.map((ranking, index) => (
           <Row
             key={ranking.station.name}

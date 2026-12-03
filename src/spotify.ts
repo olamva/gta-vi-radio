@@ -82,7 +82,7 @@ export const completeLogin = async () => {
   const code = params.get("code");
   const error = params.get("error");
   if (!code && !error) return;
-  history.replaceState(null, "", "/");
+  history.replaceState(null, "", code ? "/results" : "/");
   const verifier = localStorage.getItem(VERIFIER_KEY);
   localStorage.removeItem(VERIFIER_KEY);
   if (error || !code || !verifier)
