@@ -1,4 +1,4 @@
-# GTA VI Radio
+<img src="public/favicon.svg" width="160" alt="GTA VI Radio">
 
 Find the GTA VI radio station that fits your Spotify listening history.
 
