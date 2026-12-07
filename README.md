@@ -1,4 +1,4 @@
-<img src="public/favicon.svg" width="160" alt="GTA VI Radio">
+<img src="public/favicon.svg" height="120" alt="GTA VI"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/radio-match-dark.svg"><img src="docs/radio-match-light.svg" height="120" alt="Radio Match"></picture>
 
 Find the GTA VI radio station that fits your Spotify listening history.
 
