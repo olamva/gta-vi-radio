@@ -21,6 +21,8 @@ Coordinate changes to shared state with concurrent agents. Worktrees do not isol
 - the Vercel project settings and environment variables, and GitHub settings and variables
 
 Run `VITE_PORT=0 pnpm dev` in each worktree. Point preview checks at the Vite URL that it prints.
+Ignored files, such as `.vercel` and `.env.local`, exist only in the checkout that created them.
+Run `vercel link --yes --project gta-vi-radio && vercel env pull .env.local` in each new worktree to get its own copy.
 
 ## Pull requests
 
