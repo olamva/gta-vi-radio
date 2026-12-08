@@ -22,9 +22,10 @@
       "Bash(pnpm build:*)",
       "Bash(pnpm dev:*)",
       "Bash(pnpm worktree:cleanup:*)",
-      "mcp__t3-code__link_pull_request",
+      "mcp__t3-code__pull_request_create",
+      "mcp__t3-code__pull_request_merge",
+      "mcp__t3-code__pull_request_respond",
       "mcp__t3-code__watch_pull_request",
-      "mcp__t3-code__unwatch_pull_request",
       "mcp__t3-code__list_thread_pull_requests"
     ],
     "deny": [
