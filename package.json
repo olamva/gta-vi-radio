@@ -7,6 +7,7 @@
     "build": "vite build",
     "test": "prettier --check . && oxlint && node --test 'test/**/*.test.ts'",
     "typecheck": "tsc --noEmit",
+    "lint": "oxlint",
     "format": "prettier --write .",
     "worktree:cleanup": "node scripts/worktree-cleanup.ts"
   },
