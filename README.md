@@ -25,3 +25,8 @@ Stations with a `playlist` ID link to an official Spotify "GTAVI Radio" playlist
 ## Development
 
 Run `pnpm install`, then `pnpm dev`.
+
+## Self-host
+
+`pnpm build` writes a static site to `dist/`. Configure the host to serve `index.html` for `/results`, as `vercel.json` does on Vercel.
+Change `og:url` and `og:image` in `index.html` to your domain.
