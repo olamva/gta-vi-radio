@@ -135,10 +135,7 @@ const Row = ({ ranking, rank, profiles, open, onOpenChange }: RowProps) => {
       >
         {!open && (
           <div className="relative grid grid-cols-[2rem_3.5rem_minmax(0,1fr)_auto] items-center gap-x-3 py-4 sm:grid-cols-[3.5rem_4rem_minmax(0,1fr)_auto] sm:gap-x-4">
-            <span
-              style={morph("rank")}
-              className="w-fit font-display text-3xl font-black text-muted-foreground tabular-nums transition-colors group-hover/row:text-[var(--station)] sm:text-4xl"
-            >
+            <span className="w-fit font-display text-3xl font-black text-muted-foreground tabular-nums transition-colors group-hover/row:text-[var(--station)] sm:text-4xl">
               {rank}
             </span>
             <div style={morph("art")}>
@@ -194,10 +191,7 @@ const Row = ({ ranking, rank, profiles, open, onOpenChange }: RowProps) => {
               <p className="w-fit font-display text-2xl font-bold text-foreground uppercase">
                 Your{" "}
                 <span className="text-[var(--station)] tabular-nums">
-                  #
-                  <span style={morph("rank")} className="inline-block">
-                    {rank}
-                  </span>
+                  #{rank}
                 </span>{" "}
                 station
               </p>
