@@ -191,13 +191,13 @@ const Row = ({ ranking, rank, profiles, open, onOpenChange }: RowProps) => {
               <StationArt station={station} className="w-full" />
             </div>
             <div className="min-w-0">
-              <p
-                style={morph("rank")}
-                className="w-fit font-display text-2xl font-bold text-foreground uppercase"
-              >
+              <p className="w-fit font-display text-2xl font-bold text-foreground uppercase">
                 Your{" "}
                 <span className="text-[var(--station)] tabular-nums">
-                  #{rank}
+                  #
+                  <span style={morph("rank")} className="inline-block">
+                    {rank}
+                  </span>
                 </span>{" "}
                 station
               </p>
