@@ -1139,6 +1139,7 @@ export const STATIONS: Station[] = [
     blurb:
       "Secret station: Haitian kompa and rabòday, hosted by Kodak Black and Michaël Brun.",
     color: "#3fb7ff",
+    icon: "/stations/the-sniper-of-la-perle.webp",
     artists: [
       "5Lan",
       "TonyMix",
@@ -1193,6 +1194,7 @@ export const STATIONS: Station[] = [
     blurb:
       "Secret station: rave and club mixes from the Vault, hosted by DJ Pretzel.",
     color: "#ff3b8d",
+    icon: "/stations/the-vault-radio.webp",
     artists: [
       "Adana Twins",
       "Glowal",
