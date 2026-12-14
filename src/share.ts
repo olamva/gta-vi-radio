@@ -67,31 +67,7 @@ const drawArt = async (
   x: number,
   y: number,
   size: number,
-) => {
-  if (station.icon)
-    return ctx.drawImage(await loadImage(station.icon), x, y, size, size);
-  ctx.fillStyle = `${station.color}1a`;
-  ctx.fillRect(x, y, size, size);
-  ctx.fillStyle = station.color;
-  ctx.textAlign = "center";
-  const { lines, size: fontSize } = fit(
-    ctx,
-    station.name.toUpperCase(),
-    size * 0.84,
-    size * 0.19,
-    3,
-    800,
-  );
-  const lineHeight = fontSize * 0.9;
-  drawLines(
-    ctx,
-    lines,
-    x + size / 2,
-    y + size / 2 - ((lines.length - 1) * lineHeight) / 2 + fontSize * 0.35,
-    lineHeight,
-  );
-  ctx.textAlign = "left";
-};
+) => ctx.drawImage(await loadImage(station.icon), x, y, size, size);
 
 const drawAvatar = async (
   ctx: Context,

@@ -2,7 +2,7 @@ export type Station = {
   name: string;
   blurb: string;
   color: string;
-  icon?: string;
+  icon: string;
   playlist?: string;
   artists: string[];
   similar: string[];

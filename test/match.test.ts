@@ -13,6 +13,7 @@ const station = (name: string, artists: string[], similar: string[] = []) => ({
   name,
   blurb: "",
   color: "",
+  icon: "",
   artists,
   similar,
 });
@@ -144,7 +145,7 @@ test("a metal listener gets The Chamber", () => {
 
 test("every station icon exists in public", () => {
   const missing = STATIONS.flatMap(({ icon }) =>
-    icon && !existsSync(`public${icon}`) ? [icon] : [],
+    existsSync(`public${icon}`) ? [] : [icon],
   );
   assert.deepEqual(missing, []);
 });
